@@ -1,10 +1,11 @@
 from functools import reduce
 from math import acos, cos, sin
+from typing import Self
 
 import cadquery as cq
 from click_cadquery import BuildParam
 from click_cadquery.git import version_number as ver
-from pydantic import Field
+from pydantic import Field, model_validator
 
 # Proportions read off the reference model (sample.stl: 120 x 120 x 80, t = 2).
 CORNER_RADIUS_RATIO = 2.0  # vertical corner fillet
@@ -22,12 +23,25 @@ class Param(BuildParam):
     thickness: float = 2.0
     dividers_x: int = Field(default=0, ge=0)  # walls running along Y, splitting X
     dividers_y: int = Field(default=0, ge=0)  # walls running along X, splitting Y
+    # Leave the body solid for printing in spiral vase mode, where the slicer
+    # makes the single outer wall itself.
+    vase: bool = Field(
+        default=False, description="Solid body for spiral vase mode (no shell)"
+    )
+
+    @model_validator(mode="after")
+    def _no_dividers_in_vase(self) -> Self:
+        if self.vase and (self.dividers_x or self.dividers_y):
+            raise ValueError("dividers cannot be printed in vase mode")
+        return self
 
     @property
     def filename(self) -> str:
         name = f"v{ver()}-{self.width}w{self.height}h{self.depth}d{self.thickness}t"
         if self.dividers_x or self.dividers_y:
             name += f"-{self.dividers_x}x{self.dividers_y}y"
+        if self.vase:
+            name += "-vase"
         return f"{name}.stl"
 
 
@@ -131,6 +145,9 @@ def build(param: Param) -> cq.Workplane:
     )
 
     outer = outer.faces("<Z").edges().fillet(t * BOTTOM_RADIUS_RATIO)
+
+    if param.vase:
+        return outer
 
     result = outer.faces(">Z").shell(-t)
 

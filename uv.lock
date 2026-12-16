@@ -285,15 +285,16 @@ wheels = [
 
 [[package]]
 name = "click-cadquery"
-version = "0.6.0"
+version = "0.9.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "click" },
     { name = "pydantic" },
+    { name = "simpleeval" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/d9/b9/3919ccec825f3ae9ff77c34e213cf7cad695db61a57c8109ce593c50c43c/click_cadquery-0.6.0.tar.gz", hash = "sha256:c2d0ecd187df183edf021f00fa54673c4b73fb1d5ddb2cf7ba2b334f30c85936", size = 5838, upload-time = "2026-08-22T01:26:42.106Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/70/a0/c1e6ac65f7115a159688077e00a5b3bb608d88b5fa77ad736ce5772a40da/click_cadquery-0.9.1.tar.gz", hash = "sha256:47607734fd34cbc5324e691099a3c5f741a73166c30b71db884a7ce684d3dd9a", size = 17553, upload-time = "2026-09-07T08:48:17.194Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/28/37/783d97337503752688210aae52efd08f2177466751f91aa0d96edaeaafb2/click_cadquery-0.6.0-py3-none-any.whl", hash = "sha256:fc74cbd6fbc09733fc547b917982701f762403c3357597042d99692740bd47db", size = 6906, upload-time = "2026-08-22T01:26:40.941Z" },
+    { url = "https://files.pythonhosted.org/packages/ae/29/99d2393c59785ec26bfdb95a2164a7a34d9cd99bce80c6f18332fed939c2/click_cadquery-0.9.1-py3-none-any.whl", hash = "sha256:3f15d1a763a91393602b2001a5d6f30186f77aa09a37f64c726b75ea8d634780", size = 22106, upload-time = "2026-09-07T08:48:15.982Z" },
 ]
 
 [[package]]
@@ -1524,6 +1525,15 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/cf/d9/135be205d9de8783193aff9cc3bf483a03a38e4b29432c954e8cb66ac14e/scipy-1.18.1-cp315-cp315t-musllinux_1_2_x86_64.whl", hash = "sha256:179ce34a8d0fe273d8883ba59e17e052247d08973dfcb743ca52bb1cce2d60b0", size = 37521946, upload-time = "2026-08-21T23:28:35.245Z" },
     { url = "https://files.pythonhosted.org/packages/5c/a2/5b7d5270621ab7cfa3f7766067bf95dc360b5efb6394694e8143b4156e2b/scipy-1.18.1-cp315-cp315t-win_amd64.whl", hash = "sha256:5632e3ae3d09197c446310cd5187de63e28448ce22f0f67b2b93d97503c0c230", size = 37408295, upload-time = "2026-08-21T23:28:40.724Z" },
     { url = "https://files.pythonhosted.org/packages/63/ad/741c19fcb66755ff953daf9243af8480e4bf3d7fbe57583c178c7d2b6b51/scipy-1.18.1-cp315-cp315t-win_arm64.whl", hash = "sha256:eda632a7981f69730d6281f451db9c1c370993a2c0d7ddb43e2a809a2862b83a", size = 25319710, upload-time = "2026-08-21T23:28:45.713Z" },
+]
+
+[[package]]
+name = "simpleeval"
+version = "1.0.8"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/89/3e/25326f373871a34e78cac231c0d3c18a0a5c3a80aa4813b50b9f26a5d460/simpleeval-1.0.8.tar.gz", hash = "sha256:b417f869c11f2de034eb919820a825f35d12ce99f63a43971947ce73679eb9ba", size = 31846, upload-time = "2026-09-12T10:16:08.103Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/12/33/d1ecd9f4f5f272b36ad7b268e307ba0a59c109d8ad134a231cda780baac9/simpleeval-1.0.8-py3-none-any.whl", hash = "sha256:c9c4ff42879ebf0c05f6562cb81031869948916be343bcc950b81fcc081fe9ce", size = 18925, upload-time = "2026-09-12T10:16:06.862Z" },
 ]
 
 [[package]]

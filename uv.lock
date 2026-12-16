@@ -1,5 +1,5 @@
 version = 1
-revision = 2
+revision = 5
 requires-python = ">=3.13"
 resolution-markers = [
     "python_full_version >= '3.15'",
@@ -245,21 +245,21 @@ wheels = [
 
 [[package]]
 name = "casadi"
-version = "3.8.0"
+version = "3.8.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "numpy" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/b6/10/b9e8cbb32ab48d93545298b928f1f3061eff30798e78d31181d26327ef9c/casadi-3.8.0.tar.gz", hash = "sha256:b6ebe6308e1708c62ec5da60c14dfe5ab34b0c7801593d206aecd63dd41f5067", size = 6328326, upload-time = "2026-08-25T13:37:48.685Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/93/d0/f314fa0cad00aec881a645d3cef25da776112cd0d6d9377b3e054728f167/casadi-3.8.2.tar.gz", hash = "sha256:d49d3a0cb27fe4787cee7e1e14b22de5fb5afd70189d829f194baf8cc2a344c7", size = 8166798, upload-time = "2026-10-27T07:18:04.521Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/2a/66/c741740dabf8a34a03ccf0eaa00081867907fe406a7be492fff1f8d34da2/casadi-3.8.0-cp311-abi3-macosx_11_0_arm64.whl", hash = "sha256:36e89b11f53964de7a2a3967b8cb167cb7fa456f5b1f46d0274ff69049803bfd", size = 51773069, upload-time = "2026-08-25T13:08:52.321Z" },
-    { url = "https://files.pythonhosted.org/packages/2b/f6/fa7d705761915e0e7f243a407b0c44772e15d32aa7d75b82f2411b32684e/casadi-3.8.0-cp311-abi3-macosx_11_0_x86_64.macosx_11_0_intel.whl", hash = "sha256:456eb3b43ca868ac0b46f38526ba4f09201943dc7553e23c212945fce79aa909", size = 53391344, upload-time = "2026-08-25T13:11:03.909Z" },
-    { url = "https://files.pythonhosted.org/packages/ba/02/bdce7c05f8677e1151105d4def7e5c5bbc9e0a08ddc6ab9d941b2439578e/casadi-3.8.0-cp311-abi3-manylinux2014_aarch64.whl", hash = "sha256:0a227ca69451ee822ffc0005066c65d782e4023d1190acca265642cd0f2272f6", size = 53375234, upload-time = "2026-08-25T13:13:26.647Z" },
-    { url = "https://files.pythonhosted.org/packages/15/f5/c0849e1bd469e25306260a6fef3fd762ad3d4f3c6d8d481b56be3904b8d4/casadi-3.8.0-cp311-abi3-manylinux2014_i686.whl", hash = "sha256:7fed4f70506ebff6d678ede302d78f551e39181ba5c1ef8a2c189ad961ee83e2", size = 84100113, upload-time = "2026-08-25T13:16:30.672Z" },
-    { url = "https://files.pythonhosted.org/packages/89/c8/85c65c000a9351fc94534e3444f42d4180f5cce05b33954b4a6ea21d06b6/casadi-3.8.0-cp311-abi3-manylinux2014_x86_64.whl", hash = "sha256:bd49a1e4cb193c6203e20add2c2e3d5311eb1fc03fd3146ebe3abae460884282", size = 88867802, upload-time = "2026-08-25T13:19:25.278Z" },
-    { url = "https://files.pythonhosted.org/packages/30/28/f03ab061b0719eb174a35f282becef96a6787a13d138efa47cbc7c50bd8c/casadi-3.8.0-cp311-abi3-manylinux_2_28_aarch64.whl", hash = "sha256:09603ec05585d8257bd54aa20063c35786408358379c94be4c4f71277052edf1", size = 55588040, upload-time = "2026-08-25T13:20:04.89Z" },
-    { url = "https://files.pythonhosted.org/packages/73/ad/50304f7cf8a7151fb2608854d5b4d5cd9171b8d6ae43b0017e0df72c6f31/casadi-3.8.0-cp311-abi3-manylinux_2_28_x86_64.whl", hash = "sha256:b58ae6f3784b5553461d70de9848ca5c893e5ae3eb81d00959dce2ce8484da58", size = 90113145, upload-time = "2026-08-25T13:21:08.658Z" },
-    { url = "https://files.pythonhosted.org/packages/05/30/f1079e169c0fabb3479dc397148b74e5cfe195592aa9045c195d7578815d/casadi-3.8.0-cp311-abi3-win_amd64.whl", hash = "sha256:8630f9c68c7d05b49b538f05cc4f0873f0eaac720153c324f3dd00fc222b4d79", size = 57017700, upload-time = "2026-08-25T13:21:48.608Z" },
+    { url = "https://files.pythonhosted.org/packages/df/e3/620f1c4159119fba62ddb49c5a214450ad9d4b5a3ef45959a0cb3768180e/casadi-3.8.2-cp311-abi3-macosx_11_0_arm64.whl", hash = "sha256:7bd66af729e7984789142888607acfbdc1fe12f034a46b249faee3cffe759c1d", size = 55270219, upload-time = "2026-10-27T06:48:15.803Z" },
+    { url = "https://files.pythonhosted.org/packages/e3/07/ccd0be6e2f5849e7943f71006006bbcba383460adc72e120c293a7c14c75/casadi-3.8.2-cp311-abi3-macosx_11_0_x86_64.macosx_11_0_intel.whl", hash = "sha256:cb55c3fd2a0bf3289f71e26e967448a0e5941d732a2d86d964533876767b56d5", size = 55145889, upload-time = "2026-10-27T06:50:27.578Z" },
+    { url = "https://files.pythonhosted.org/packages/32/89/c39f5962a8ec9fad6362c589456fc9473cffe7dc88728cc8480548d83ef7/casadi-3.8.2-cp311-abi3-manylinux2014_aarch64.whl", hash = "sha256:9a3e1a496c538000790491bde6e01a8c419c90f7d52b65c89455f37eccef786c", size = 55751073, upload-time = "2026-10-27T06:52:48.991Z" },
+    { url = "https://files.pythonhosted.org/packages/46/9b/435afe0e0448fa8d296a10c132e00c274868b299c9a489279e6a93a05e7a/casadi-3.8.2-cp311-abi3-manylinux2014_i686.whl", hash = "sha256:4eb2dfd02235d03e2ecb7804a5d7ee27773b163a19e2aaa11df62078a12e29e1", size = 87452528, upload-time = "2026-10-27T06:56:19.056Z" },
+    { url = "https://files.pythonhosted.org/packages/4f/29/50f0e1e8c114813d25463f8753ff9f8a06a7c5358d9890e60950a1acc133/casadi-3.8.2-cp311-abi3-manylinux2014_x86_64.whl", hash = "sha256:e7565f06da49f5d097c57eba0f1f53b86242dd6c876c5aea5193f03364a02a14", size = 92352869, upload-time = "2026-10-27T06:59:51.292Z" },
+    { url = "https://files.pythonhosted.org/packages/05/3e/0fc39562e254e2d6e68e471287ebed5d3982f863851bcad87cb18627a291/casadi-3.8.2-cp311-abi3-manylinux_2_28_aarch64.whl", hash = "sha256:7fd78bd8285ad0e75c0fdb7d5c66407976dd5abceefaec03e7174cd504b48e0e", size = 58388768, upload-time = "2026-10-27T07:01:35.716Z" },
+    { url = "https://files.pythonhosted.org/packages/38/40/43316b36a96786a53c36c52f38eaf88bd5cadb3ce445b931d14cabbcab26/casadi-3.8.2-cp311-abi3-manylinux_2_28_x86_64.whl", hash = "sha256:118df1a9ae944a80989849ea5cfa76c20b28e95d6f568c9f989e8c16a66ab1db", size = 93196992, upload-time = "2026-10-27T07:02:51.061Z" },
+    { url = "https://files.pythonhosted.org/packages/47/0a/6acf4ff5ee0039db2a5d69200937ce0500a5fafc94f5c220e8b20b1fd840/casadi-3.8.2-cp311-abi3-win_amd64.whl", hash = "sha256:337365cf40448d368d12cf0b6561604274f8d2a979ef7c0b672086d64188c221", size = 60107861, upload-time = "2026-10-27T07:03:47.822Z" },
 ]
 
 [[package]]

@@ -15,6 +15,7 @@ build-backend = "hatchling.build"
 
 [project.scripts]
 app = "stackable_container:main"
+lid = "stackable_container:lid"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/stackable_container"]

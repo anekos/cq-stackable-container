@@ -8,10 +8,10 @@
 ## 使い方
 
 ```console
-$ uv run stackable-container build            # dist/ に STL を出力
-$ uv run stackable-container build out.stl    # 出力先を指定
-$ uv run stackable-container build --show     # ビューアで確認
-$ uv run stackable-container build --dividers-x 2 --dividers-y 1   # 3x2 に区切る
+$ uv run app build            # dist/ に STL を出力
+$ uv run app build out.stl    # 出力先を指定
+$ uv run app build --show     # ビューアで確認
+$ uv run app build --dividers-x 2 --dividers-y 1   # 3x2 に区切る
 $ make watch                                  # ソース変更を監視してビルド＆表示
 ```
 

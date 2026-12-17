@@ -111,39 +111,56 @@ def _dividers(param: Param, top: float) -> cq.Workplane:
     return reduce(lambda a, b: a.union(b), plates)
 
 
-def build(param: Param) -> cq.Workplane:
-    t = param.thickness
-    corner = t * CORNER_RADIUS_RATIO
-    inset = t * (1.0 + CLEARANCE_RATIO)
-    blend = t * BLEND_RADIUS_RATIO
+def step_range(thickness: float) -> tuple[float, float]:
+    """Bottom and top z of the S-shaped step, measured from the foot."""
+    profile = _step_profile(*_step_dims(thickness))
+    return LIP_HEIGHT + profile[-1][1], LIP_HEIGHT + profile[0][1]
 
+
+def _step_dims(thickness: float) -> tuple[float, float]:
+    """(inset, blend) of the step for a wall ``thickness``."""
+    return thickness * (1.0 + CLEARANCE_RATIO), thickness * BLEND_RADIUS_RATIO
+
+
+def outer_shape(
+    width: float, depth: float, thickness: float, height: float
+) -> cq.Workplane:
+    """Solid envelope: foot, S-shaped step, then the body up to ``height``.
+
+    Shared by the container and the lid, so that a lid seats on the rim exactly
+    like the foot of a stacked container. No fillets are applied here.
+    """
+    corner = thickness * CORNER_RADIUS_RATIO
+    inset, blend = _step_dims(thickness)
     profile = _step_profile(inset, blend)
-    step_top = LIP_HEIGHT + profile[0][1]
-    step_bottom = LIP_HEIGHT + profile[-1][1]
+    step_bottom, step_top = step_range(thickness)
+    if height <= step_top:
+        raise ValueError(f"height {height} must exceed the step top {step_top}")
 
-    body = _section(param.width, param.depth, corner)
-    foot = _section(param.width - 2 * inset, param.depth - 2 * inset, corner)
+    body = _section(width, depth, corner)
+    foot = _section(width - 2 * inset, depth - 2 * inset, corner)
 
     step = (
         cq.Workplane("XY")
         .placeSketch(
             *(
-                _at(
-                    _section(param.width - 2 * d, param.depth - 2 * d, corner),
-                    LIP_HEIGHT + z,
-                )
+                _at(_section(width - 2 * d, depth - 2 * d, corner), LIP_HEIGHT + z)
                 for d, z in profile
             )
         )
         .loft(ruled=False)
     )
 
-    outer = (
-        _prism(foot, 0.0, step_bottom)
-        .union(step)
-        .union(_prism(body, step_top, param.height))
+    return (
+        _prism(foot, 0.0, step_bottom).union(step).union(_prism(body, step_top, height))
     )
 
+
+def build(param: Param) -> cq.Workplane:
+    t = param.thickness
+    inset, blend = _step_dims(t)
+
+    outer = outer_shape(param.width, param.depth, t, param.height)
     outer = outer.faces("<Z").edges().fillet(t * BOTTOM_RADIUS_RATIO)
 
     if param.vase:

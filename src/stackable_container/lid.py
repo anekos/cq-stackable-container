@@ -1,9 +1,9 @@
-from typing import Literal
+from typing import Literal, Self
 
 import cadquery as cq
 from click_cadquery import BuildParam
 from click_cadquery.git import version_number as ver
-from pydantic import Field
+from pydantic import Field, model_validator
 
 from .main import (
     BOTTOM_RADIUS_RATIO,
@@ -29,12 +29,31 @@ class LidParam(BuildParam):
         gt=0,
         description="How far the cover reaches down the outside wall (cover only)",
     )
+    # Spiral vase mode: the slicer lays the plate as bottom layers and the
+    # skirt as one perimeter, so the body is left solid and upside down.
+    vase: bool = Field(
+        default=False,
+        description="Solid, upside-down body for spiral vase mode (cover only)",
+    )
+    vase_wall: float = Field(
+        default=0.45,
+        gt=0,
+        description="Line width the slicer will print the vase wall with",
+    )
+
+    @model_validator(mode="after")
+    def _vase_only_for_cover(self) -> Self:
+        if self.vase and self.kind != "cover":
+            raise ValueError("vase mode is only available for the cover lid")
+        return self
 
     @property
     def filename(self) -> str:
         name = f"v{ver()}-lid-{self.kind}-{self.width}w{self.depth}d{self.thickness}t"
         if self.kind == "cover":
             name += f"{self.skirt}s"
+        if self.vase:
+            name += f"-vase{self.vase_wall}w"
         return f"{name}.stl"
 
 
@@ -45,9 +64,14 @@ def _cover(param: LidParam) -> cq.Workplane:
     slides over the body with ``clearance`` of play; the plate rests on the
     rim. Corner radii grow by the same amount, keeping the gap even all round.
 
+    In vase mode the slicer draws the wall just inside the outline, one line
+    wide, so the outline grows by the line width instead of ``thickness`` to
+    keep the same inner fit. The body is left solid and placed upside down,
+    plate on the bed, with the fillet on the bed side.
     """
     t = param.thickness
-    grow = t * CLEARANCE_RATIO + t
+    wall = param.vase_wall if param.vase else t
+    grow = t * CLEARANCE_RATIO + wall
     corner = t * CORNER_RADIUS_RATIO + grow
 
     outer = (
@@ -60,6 +84,8 @@ def _cover(param: LidParam) -> cq.Workplane:
         )
         .extrude(param.skirt + t)
     )
+    if param.vase:
+        return outer.faces("<Z").edges().fillet(t * BOTTOM_RADIUS_RATIO)
     outer = outer.faces(">Z").edges().fillet(t * BOTTOM_RADIUS_RATIO)
     return outer.faces("<Z").shell(-t)
 

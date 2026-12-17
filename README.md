@@ -13,6 +13,7 @@ $ uv run app build out.stl    # 出力先を指定
 $ uv run app build --show     # ビューアで確認
 $ uv run app build --dividers-x 2 --dividers-y 1   # 3x2 に区切る
 $ uv run lid build                            # 蓋（かぶせ式）の STL を出力
+$ uv run lid build --vase                     # かぶせ式を spiral vase モード用に
 $ uv run lid build --kind inset               # 落とし込み式の蓋
 $ make watch                                  # ソース変更を監視してビルド＆表示
 ```
@@ -124,6 +125,19 @@ depth   = LIP_HEIGHT - blend * (sin θ - sin contact)
 ```
 
 `skirt` は箱の本体のまっすぐな部分（`height - step_top`、既定 66.6 mm）より短くする。
+
+#### spiral vase モード（`--vase`）
+
+天板を下にすれば、天板が底面ソリッド層に、スカートがスパイラルの 1 周の壁になるので、
+vase モードで刷れる。`--vase` を付けると中空にせずソリッドのまま、**上下反転した印刷向き**
+（フィレットがベッド側）で出力する。
+
+スライサーは外形線のすぐ内側に線幅 1 本ぶんの壁を引くので、外形を `thickness` ではなく
+`vase_wall`（既定 0.45、スライサーの線幅に合わせる）だけ広げ、内寸は通常版と同じ
+（片側 `clearance` のすき間）になるようにしている。120/t=2 で外寸 121.7。
+
+天板の厚みはスライサーの底面層の設定で決まり、スカートの深さはその分だけ
+`skirt + t` から減る。`--kind inset` との組み合わせは `ValueError`。
 
 ### `inset`
 
